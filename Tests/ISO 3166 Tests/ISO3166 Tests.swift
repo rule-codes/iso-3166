@@ -1,0 +1,531 @@
+import Foundation
+import Testing
+
+@testable import ISO_3166
+
+enum `ISO.3166 Tests` {}
+
+extension `ISO.3166 Tests` {
+    @Suite
+    struct Tests {
+        @Suite struct Unit {}
+        @Suite struct `Edge Case` {}
+        @Suite struct Integration {}
+    }
+}
+
+extension `ISO.3166 Tests`.Tests.Unit {
+
+    @Test
+    func `Alpha2: Valid 2-letter codes`() throws {
+        let us = try ISO.`3166`.Alpha2("us")
+        #expect(us.value == "us")
+
+        let gb = try ISO.`3166`.Alpha2("GB")
+        #expect(gb.value == "gb")
+
+        let jp = try ISO.`3166`.Alpha2("Jp")
+        #expect(jp.value == "jp")
+    }
+
+    @Test
+    func `Alpha2: Invalid length`() {
+        #expect(throws: ISO.`3166`.Alpha2.Error.invalidCodeLength(1)) {
+            try ISO.`3166`.Alpha2("u")
+        }
+
+        #expect(throws: ISO.`3166`.Alpha2.Error.invalidCodeLength(3)) {
+            try ISO.`3166`.Alpha2("usa")
+        }
+
+        #expect(throws: ISO.`3166`.Alpha2.Error.invalidCodeLength(0)) {
+            try ISO.`3166`.Alpha2("")
+        }
+    }
+
+    @Test
+    func `Alpha2: Invalid characters`() {
+        #expect(throws: ISO.`3166`.Alpha2.Error.invalidCharacters("u1")) {
+            try ISO.`3166`.Alpha2("u1")
+        }
+
+        #expect(throws: ISO.`3166`.Alpha2.Error.invalidCharacters("u-")) {
+            try ISO.`3166`.Alpha2("u-")
+        }
+
+        #expect(throws: ISO.`3166`.Alpha2.Error.invalidCharacters("u ")) {
+            try ISO.`3166`.Alpha2("u ")
+        }
+    }
+
+    @Test
+    func `Alpha2: Unrecognized code`() {
+        #expect(throws: ISO.`3166`.Alpha2.Error.invalidAlpha2Code("zz")) {
+            try ISO.`3166`.Alpha2("zz")
+        }
+
+        #expect(throws: ISO.`3166`.Alpha2.Error.invalidAlpha2Code("xx")) {
+            try ISO.`3166`.Alpha2("xx")
+        }
+    }
+
+    @Test
+    func `Alpha2: Common static constants`() {
+        #expect(ISO.`3166`.Alpha2.us.value == "us")
+        #expect(ISO.`3166`.Alpha2.gb.value == "gb")
+        #expect(ISO.`3166`.Alpha2.jp.value == "jp")
+        #expect(ISO.`3166`.Alpha2.de.value == "de")
+        #expect(ISO.`3166`.Alpha2.fr.value == "fr")
+        #expect(ISO.`3166`.Alpha2.cn.value == "cn")
+        #expect(ISO.`3166`.Alpha2.ca.value == "ca")
+        #expect(ISO.`3166`.Alpha2.au.value == "au")
+    }
+
+    @Test
+    func `Alpha2: String conversion`() {
+        #expect(ISO.`3166`.Alpha2.us.description == "us")
+        #expect(String(describing: ISO.`3166`.Alpha2.gb) == "gb")
+    }
+
+    @Test
+    func `Alpha2: Equality and hashing`() {
+        let us1 = ISO.`3166`.Alpha2.us
+        let us2 = ISO.`3166`.Alpha2.us
+        #expect(us1 == us2)
+        #expect(us1.hashValue == us2.hashValue)
+
+        let gb = ISO.`3166`.Alpha2.gb
+        #expect(us1 != gb)
+    }
+
+    @Test
+    func `Alpha2: Codable round-trip`() throws {
+        let original = ISO.`3166`.Alpha2.us
+        let encoder = JSONEncoder()
+        let data = try encoder.encode(original)
+        let decoder = JSONDecoder()
+        let decoded = try decoder.decode(ISO.`3166`.Alpha2.self, from: data)
+        #expect(decoded == original)
+        #expect(decoded.value == "us")
+    }
+
+    @Test
+    func `Alpha3: Valid 3-letter codes`() throws {
+        let usa = try ISO.`3166`.Alpha3("usa")
+        #expect(usa.value == "usa")
+
+        let gbr = try ISO.`3166`.Alpha3("GBR")
+        #expect(gbr.value == "gbr")
+
+        let jpn = try ISO.`3166`.Alpha3("Jpn")
+        #expect(jpn.value == "jpn")
+    }
+
+    @Test
+    func `Alpha3: Invalid length`() {
+        #expect(throws: ISO.`3166`.Alpha3.Error.invalidCodeLength(2)) {
+            try ISO.`3166`.Alpha3("us")
+        }
+
+        #expect(throws: ISO.`3166`.Alpha3.Error.invalidCodeLength(4)) {
+            try ISO.`3166`.Alpha3("usaa")
+        }
+
+        #expect(throws: ISO.`3166`.Alpha3.Error.invalidCodeLength(0)) {
+            try ISO.`3166`.Alpha3("")
+        }
+    }
+
+    @Test
+    func `Alpha3: Invalid characters`() {
+        #expect(throws: ISO.`3166`.Alpha3.Error.invalidCharacters("us1")) {
+            try ISO.`3166`.Alpha3("us1")
+        }
+
+        #expect(throws: ISO.`3166`.Alpha3.Error.invalidCharacters("us-")) {
+            try ISO.`3166`.Alpha3("us-")
+        }
+
+        #expect(throws: ISO.`3166`.Alpha3.Error.invalidCharacters("us ")) {
+            try ISO.`3166`.Alpha3("us ")
+        }
+    }
+
+    @Test
+    func `Alpha3: Unrecognized code`() {
+        #expect(throws: ISO.`3166`.Alpha3.Error.invalidAlpha3Code("zzz")) {
+            try ISO.`3166`.Alpha3("zzz")
+        }
+
+        #expect(throws: ISO.`3166`.Alpha3.Error.invalidAlpha3Code("xxx")) {
+            try ISO.`3166`.Alpha3("xxx")
+        }
+    }
+
+    @Test
+    func `Alpha3: Common static constants`() {
+        #expect(ISO.`3166`.Alpha3.usa.value == "usa")
+        #expect(ISO.`3166`.Alpha3.gbr.value == "gbr")
+        #expect(ISO.`3166`.Alpha3.jpn.value == "jpn")
+        #expect(ISO.`3166`.Alpha3.deu.value == "deu")
+        #expect(ISO.`3166`.Alpha3.fra.value == "fra")
+        #expect(ISO.`3166`.Alpha3.chn.value == "chn")
+        #expect(ISO.`3166`.Alpha3.can.value == "can")
+        #expect(ISO.`3166`.Alpha3.aus.value == "aus")
+    }
+
+    @Test
+    func `Alpha3: String conversion`() {
+        #expect(ISO.`3166`.Alpha3.usa.description == "usa")
+        #expect(String(describing: ISO.`3166`.Alpha3.gbr) == "gbr")
+    }
+
+    @Test
+    func `Alpha3: Equality and hashing`() {
+        let usa1 = ISO.`3166`.Alpha3.usa
+        let usa2 = ISO.`3166`.Alpha3.usa
+        #expect(usa1 == usa2)
+        #expect(usa1.hashValue == usa2.hashValue)
+
+        let gbr = ISO.`3166`.Alpha3.gbr
+        #expect(usa1 != gbr)
+    }
+
+    @Test
+    func `Alpha3: Codable round-trip`() throws {
+        let original = ISO.`3166`.Alpha3.usa
+        let encoder = JSONEncoder()
+        let data = try encoder.encode(original)
+        let decoder = JSONDecoder()
+        let decoded = try decoder.decode(ISO.`3166`.Alpha3.self, from: data)
+        #expect(decoded == original)
+        #expect(decoded.value == "usa")
+    }
+
+    @Test
+    func `Numeric: Valid numeric codes`() throws {
+        let us = try ISO.`3166`.Numeric("840")
+        #expect(us.value == "840")
+
+        let gb = try ISO.`3166`.Numeric("826")
+        #expect(gb.value == "826")
+
+        let jp = try ISO.`3166`.Numeric("392")
+        #expect(jp.value == "392")
+    }
+
+    @Test
+    func `Numeric: Invalid length`() {
+        #expect(throws: ISO.`3166`.Numeric.Error.invalidCodeLength(2)) {
+            try ISO.`3166`.Numeric("84")
+        }
+
+        #expect(throws: ISO.`3166`.Numeric.Error.invalidCodeLength(4)) {
+            try ISO.`3166`.Numeric("8400")
+        }
+
+        #expect(throws: ISO.`3166`.Numeric.Error.invalidCodeLength(0)) {
+            try ISO.`3166`.Numeric("")
+        }
+    }
+
+    @Test
+    func `Numeric: Invalid characters`() {
+        #expect(throws: ISO.`3166`.Numeric.Error.invalidCharacters("84a")) {
+            try ISO.`3166`.Numeric("84a")
+        }
+
+        #expect(throws: ISO.`3166`.Numeric.Error.invalidCharacters("84-")) {
+            try ISO.`3166`.Numeric("84-")
+        }
+
+        #expect(throws: ISO.`3166`.Numeric.Error.invalidCharacters("84 ")) {
+            try ISO.`3166`.Numeric("84 ")
+        }
+    }
+
+    @Test
+    func `Numeric: Unrecognized code`() {
+        #expect(throws: ISO.`3166`.Numeric.Error.invalidNumericCode("999")) {
+            try ISO.`3166`.Numeric("999")
+        }
+
+        #expect(throws: ISO.`3166`.Numeric.Error.invalidNumericCode("000")) {
+            try ISO.`3166`.Numeric("000")
+        }
+    }
+
+    @Test
+    func `Numeric: Common static constants`() {
+        #expect(ISO.`3166`.Numeric.`840`.value == "840")
+        #expect(ISO.`3166`.Numeric.`826`.value == "826")
+        #expect(ISO.`3166`.Numeric.`392`.value == "392")
+        #expect(ISO.`3166`.Numeric.`276`.value == "276")
+        #expect(ISO.`3166`.Numeric.`250`.value == "250")
+        #expect(ISO.`3166`.Numeric.`156`.value == "156")
+        #expect(ISO.`3166`.Numeric.`124`.value == "124")
+        #expect(ISO.`3166`.Numeric.`036`.value == "036")
+    }
+
+    @Test
+    func `Numeric: String conversion`() {
+        #expect(ISO.`3166`.Numeric.`840`.description == "840")
+        #expect(String(describing: ISO.`3166`.Numeric.`826`) == "826")
+    }
+
+    @Test
+    func `Numeric: Equality and hashing`() {
+        let us1 = ISO.`3166`.Numeric.`840`
+        let us2 = ISO.`3166`.Numeric.`840`
+        #expect(us1 == us2)
+        #expect(us1.hashValue == us2.hashValue)
+
+        let gb = ISO.`3166`.Numeric.`826`
+        #expect(us1 != gb)
+    }
+
+    @Test
+    func `Numeric: Codable round-trip`() throws {
+        let original = ISO.`3166`.Numeric.`840`
+        let encoder = JSONEncoder()
+        let data = try encoder.encode(original)
+        let decoder = JSONDecoder()
+        let decoded = try decoder.decode(ISO.`3166`.Numeric.self, from: data)
+        #expect(decoded == original)
+        #expect(decoded.value == "840")
+    }
+
+    @Test
+    func `CaseIterable: Alpha2 has all 249 codes`() {
+        #expect(ISO.`3166`.Alpha2.allCases.count == 249)
+        #expect(ISO.`3166`.Alpha2.allCases.contains(.us))
+        #expect(ISO.`3166`.Alpha2.allCases.contains(.gb))
+    }
+
+    @Test
+    func `CaseIterable: Alpha3 has all 249 codes`() {
+        #expect(ISO.`3166`.Alpha3.allCases.count == 249)
+        #expect(ISO.`3166`.Alpha3.allCases.contains(.usa))
+        #expect(ISO.`3166`.Alpha3.allCases.contains(.gbr))
+    }
+
+    @Test
+    func `CaseIterable: Numeric has all 249 codes`() {
+        #expect(ISO.`3166`.Numeric.allCases.count == 249)
+        #expect(ISO.`3166`.Numeric.allCases.contains(.`840`))
+        #expect(ISO.`3166`.Numeric.allCases.contains(.`826`))
+    }
+}
+
+extension `ISO.3166 Tests`.Tests.`Edge Case` {
+
+    @Test
+    func `ISO 3166: Edge case countries`() throws {
+
+        let aq = try ISO.`3166`.Alpha2("aq")
+        let ata = ISO.`3166`.Alpha3(aq)
+        #expect(ata.value == "ata")
+
+        let va = try ISO.`3166`.Alpha2("va")
+        let vat = ISO.`3166`.Alpha3(va)
+        #expect(vat.value == "vat")
+    }
+}
+
+extension `ISO.3166 Tests`.Tests.Integration {
+
+    @Test
+    func `Conversion: Alpha2 to Alpha3 (total function)`() {
+        let us = ISO.`3166`.Alpha2.us
+        let usa = ISO.`3166`.Alpha3(us)
+        #expect(usa.value == "usa")
+
+        let gb = ISO.`3166`.Alpha2.gb
+        let gbr = ISO.`3166`.Alpha3(gb)
+        #expect(gbr.value == "gbr")
+    }
+
+    @Test
+    func `Conversion: Alpha3 to Alpha2 (total function)`() {
+        let usa = ISO.`3166`.Alpha3.usa
+        let us = ISO.`3166`.Alpha2(usa)
+        #expect(us.value == "us")
+
+        let gbr = ISO.`3166`.Alpha3.gbr
+        let gb = ISO.`3166`.Alpha2(gbr)
+        #expect(gb.value == "gb")
+    }
+
+    @Test
+    func `Conversion: Alpha2 to Numeric (total function)`() {
+        let us = ISO.`3166`.Alpha2.us
+        let num840 = ISO.`3166`.Numeric(us)
+        #expect(num840.value == "840")
+
+        let gb = ISO.`3166`.Alpha2.gb
+        let num826 = ISO.`3166`.Numeric(gb)
+        #expect(num826.value == "826")
+    }
+
+    @Test
+    func `Conversion: Numeric to Alpha2 (total function)`() {
+        let num840 = ISO.`3166`.Numeric.`840`
+        let us = ISO.`3166`.Alpha2(num840)
+        #expect(us.value == "us")
+
+        let num826 = ISO.`3166`.Numeric.`826`
+        let gb = ISO.`3166`.Alpha2(num826)
+        #expect(gb.value == "gb")
+    }
+
+    @Test
+    func `Conversion: Round-trip Alpha2 → Alpha3 → Alpha2`() {
+        let original = ISO.`3166`.Alpha2.us
+        let alpha3 = ISO.`3166`.Alpha3(original)
+        let roundtrip = ISO.`3166`.Alpha2(alpha3)
+        #expect(roundtrip == original)
+    }
+
+    @Test
+    func `Conversion: Round-trip Alpha2 → Numeric → Alpha2`() {
+        let original = ISO.`3166`.Alpha2.us
+        let numeric = ISO.`3166`.Numeric(original)
+        let roundtrip = ISO.`3166`.Alpha2(numeric)
+        #expect(roundtrip == original)
+    }
+
+    @Test
+    func `ISO 3166: Major countries`() throws {
+
+        let us = try ISO.`3166`.Alpha2("us")
+        let usa = ISO.`3166`.Alpha3(us)
+        let us840 = ISO.`3166`.Numeric(us)
+        #expect(usa.value == "usa")
+        #expect(us840.value == "840")
+
+        let gb = try ISO.`3166`.Alpha2("gb")
+        let gbr = ISO.`3166`.Alpha3(gb)
+        let gb826 = ISO.`3166`.Numeric(gb)
+        #expect(gbr.value == "gbr")
+        #expect(gb826.value == "826")
+
+        let jp = try ISO.`3166`.Alpha2("jp")
+        let jpn = ISO.`3166`.Alpha3(jp)
+        let jp392 = ISO.`3166`.Numeric(jp)
+        #expect(jpn.value == "jpn")
+        #expect(jp392.value == "392")
+
+        let de = try ISO.`3166`.Alpha2("de")
+        let deu = ISO.`3166`.Alpha3(de)
+        let de276 = ISO.`3166`.Numeric(de)
+        #expect(deu.value == "deu")
+        #expect(de276.value == "276")
+    }
+
+    @Test
+    func `Code: Create from alpha-2`() throws {
+        let us = try ISO.`3166`.Code("US")
+        #expect(us.description == "us")
+
+        if case .alpha2(let alpha2) = us {
+            #expect(alpha2.value == "us")
+        } else {
+            Issue.record("Expected alpha2 case")
+        }
+    }
+
+    @Test
+    func `Code: Create from alpha-3`() throws {
+        let usa = try ISO.`3166`.Code("USA")
+        #expect(usa.description == "usa")
+
+        if case .alpha3(let alpha3) = usa {
+            #expect(alpha3.value == "usa")
+        } else {
+            Issue.record("Expected alpha3 case")
+        }
+    }
+
+    @Test
+    func `Code: Create from numeric`() throws {
+        let us840 = try ISO.`3166`.Code("840")
+        #expect(us840.description == "840")
+
+        if case .numeric(let numeric) = us840 {
+            #expect(numeric.value == "840")
+        } else {
+            Issue.record("Expected numeric case")
+        }
+    }
+
+    @Test
+    func `Code: All three formats for same country`() throws {
+        let us1 = try ISO.`3166`.Code("US")
+        let us2 = try ISO.`3166`.Code("USA")
+        let us3 = try ISO.`3166`.Code("840")
+
+        #expect(us1.description == "us")
+        #expect(us2.description == "usa")
+        #expect(us3.description == "840")
+    }
+
+    @Test
+    func `Code: Direct initialization`() {
+        let us1 = ISO.`3166`.Code.alpha2(ISO.`3166`.Alpha2.us)
+        let us2 = ISO.`3166`.Code.alpha3(ISO.`3166`.Alpha3.usa)
+        let us3 = ISO.`3166`.Code.numeric(ISO.`3166`.Numeric.`840`)
+
+        #expect(us1.description == "us")
+        #expect(us2.description == "usa")
+        #expect(us3.description == "840")
+    }
+
+    @Test
+    func `Code: Equality`() throws {
+        let us1 = try ISO.`3166`.Code("US")
+        let us2 = try ISO.`3166`.Code("US")
+        #expect(us1 == us2)
+
+        let usa = try ISO.`3166`.Code("USA")
+        #expect(us1 != usa)
+
+        let gb = try ISO.`3166`.Code("GB")
+        #expect(us1 != gb)
+    }
+
+    @Test
+    func `Code: Codable round-trip all formats`() throws {
+        let encoder = JSONEncoder()
+        let decoder = JSONDecoder()
+
+        let us = try ISO.`3166`.Code("US")
+        let usData = try encoder.encode(us)
+        let usDecoded = try decoder.decode(ISO.`3166`.Code.self, from: usData)
+        #expect(usDecoded == us)
+
+        let usa = try ISO.`3166`.Code("USA")
+        let usaData = try encoder.encode(usa)
+        let usaDecoded = try decoder.decode(ISO.`3166`.Code.self, from: usaData)
+        #expect(usaDecoded == usa)
+
+        let us840 = try ISO.`3166`.Code("840")
+        let us840Data = try encoder.encode(us840)
+        let us840Decoded = try decoder.decode(ISO.`3166`.Code.self, from: us840Data)
+        #expect(us840Decoded == us840)
+    }
+
+    @Test
+    func `Code: Invalid code throws`() {
+        #expect(throws: ISO.`3166`.Error.invalidAlpha2Code("zz")) {
+            try ISO.`3166`.Code("ZZ")
+        }
+
+        #expect(throws: ISO.`3166`.Error.invalidAlpha3Code("zzz")) {
+            try ISO.`3166`.Code("ZZZ")
+        }
+
+        #expect(throws: ISO.`3166`.Error.invalidNumericCode("000")) {
+            try ISO.`3166`.Code("000")
+        }
+    }
+}
