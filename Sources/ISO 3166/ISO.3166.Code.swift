@@ -63,9 +63,7 @@ extension ISO.`3166`.Code {
                     case .invalidAlpha3Code(let s): throw .invalidAlpha3Code(s)
                     }
                 }
-            }
-
-            else if normalized.allSatisfy({ $0.ascii.isDigit }) {
+            } else if normalized.allSatisfy({ $0.ascii.isDigit }) {
                 do throws(ISO.`3166`.Numeric.Error) {
                     let numeric = try ISO.`3166`.Numeric(normalized)
                     self = .numeric(numeric)
