@@ -7,14 +7,14 @@ enum `ISO.3166 Tests` {}
 
 extension `ISO.3166 Tests` {
     @Suite
-    struct Tests {
+    struct Test {
         @Suite struct Unit {}
         @Suite struct `Edge Case` {}
         @Suite struct Integration {}
     }
 }
 
-extension `ISO.3166 Tests`.Tests.Unit {
+extension `ISO.3166 Tests`.Test.Unit {
 
     @Test
     func `Alpha2: Valid 2-letter codes`() throws {
@@ -317,7 +317,7 @@ extension `ISO.3166 Tests`.Tests.Unit {
     }
 }
 
-extension `ISO.3166 Tests`.Tests.`Edge Case` {
+extension `ISO.3166 Tests`.Test.`Edge Case` {
 
     @Test
     func `ISO 3166: Edge case countries`() throws {
@@ -332,7 +332,7 @@ extension `ISO.3166 Tests`.Tests.`Edge Case` {
     }
 }
 
-extension `ISO.3166 Tests`.Tests.Integration {
+extension `ISO.3166 Tests`.Test.Integration {
 
     @Test
     func `Conversion: Alpha2 to Alpha3 (total function)`() {
