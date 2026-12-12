@@ -13,14 +13,18 @@ extension ISO.`3166` {
             }
 
             let normalized = value.lowercased()
-            let parts = normalized.split(separator: "-", omittingEmptySubsequences: false)
+            guard let dash = normalized.firstIndex(of: "-") else {
+                throw Subdivision.Error.invalidFormat(normalized)
+            }
+            let country = normalized[..<dash]
+            let region = normalized[normalized.index(after: dash)...]
 
-            guard parts.count == 2, parts[0].count == 2, (1...3).contains(parts[1].count) else {
+            guard country.count == 2, (1...3).contains(region.count), !region.contains("-") else {
                 throw Subdivision.Error.invalidFormat(normalized)
             }
 
-            guard parts[0].allSatisfy({ $0.ascii.isLetter }),
-                parts[1].allSatisfy({ $0.ascii.isLetter || $0.ascii.isDigit })
+            guard country.allSatisfy({ $0.ascii.isLetter }),
+                region.allSatisfy({ $0.ascii.isLetter || $0.ascii.isDigit })
             else {
                 throw Subdivision.Error.invalidCharacters(normalized)
             }
