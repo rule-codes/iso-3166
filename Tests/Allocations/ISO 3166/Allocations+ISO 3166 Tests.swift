@@ -12,7 +12,7 @@
 
         @Test
         func `ISO 3166 Alpha2 init from a string makes no allocation`() {
-            Self.record("ISO.`3166`.Alpha2.init(_:)", expected: 0) {
+            Self.record("ISO.`3166`.Alpha2.init(_: some StringProtocol)", expected: 0) {
                 do { Benchmark.consume(try ISO.`3166`.Alpha2("nl")) } catch {}
             }
         }
@@ -33,7 +33,7 @@
 
         @Test
         func `ISO 3166 Alpha3 init from a string makes no allocation`() {
-            Self.record("ISO.`3166`.Alpha3.init(_:)", expected: 0) {
+            Self.record("ISO.`3166`.Alpha3.init(_: some StringProtocol)", expected: 0) {
                 do { Benchmark.consume(try ISO.`3166`.Alpha3("nld")) } catch {}
             }
         }
@@ -96,7 +96,7 @@
 
         @Test
         func `ISO 3166 Numeric init from a string makes no allocation`() {
-            Self.record("ISO.`3166`.Numeric.init(_:)", expected: 0) {
+            Self.record("ISO.`3166`.Numeric.init(_: some StringProtocol)", expected: 0) {
                 do { Benchmark.consume(try ISO.`3166`.Numeric("528")) } catch {}
             }
         }
@@ -159,28 +159,28 @@
 
         @Test
         func `ISO 3166 Alpha2 init from an Alpha3 makes no allocation`() {
-            Self.record("ISO.`3166`.Alpha2.init(_:)", expected: 0) {
+            Self.record("ISO.`3166`.Alpha2.init(_: ISO.`3166`.Alpha3)", expected: 0) {
                 Benchmark.consume(ISO.`3166`.Alpha2(ISO.`3166`.Alpha3.nld))
             }
         }
 
         @Test
         func `ISO 3166 Alpha2 init from a Numeric makes no allocation`() {
-            Self.record("ISO.`3166`.Alpha2.init(_:)", expected: 0) {
+            Self.record("ISO.`3166`.Alpha2.init(_: ISO.`3166`.Numeric)", expected: 0) {
                 Benchmark.consume(ISO.`3166`.Alpha2(ISO.`3166`.Numeric.`528`))
             }
         }
 
         @Test
         func `ISO 3166 Alpha3 init from an Alpha2 makes no allocation`() {
-            Self.record("ISO.`3166`.Alpha3.init(_:)", expected: 0) {
+            Self.record("ISO.`3166`.Alpha3.init(_: ISO.`3166`.Alpha2)", expected: 0) {
                 Benchmark.consume(ISO.`3166`.Alpha3(ISO.`3166`.Alpha2.nl))
             }
         }
 
         @Test
         func `ISO 3166 Numeric init from an Alpha2 makes no allocation`() {
-            Self.record("ISO.`3166`.Numeric.init(_:)", expected: 0) {
+            Self.record("ISO.`3166`.Numeric.init(_: ISO.`3166`.Alpha2)", expected: 0) {
                 Benchmark.consume(ISO.`3166`.Numeric(ISO.`3166`.Alpha2.nl))
             }
         }
