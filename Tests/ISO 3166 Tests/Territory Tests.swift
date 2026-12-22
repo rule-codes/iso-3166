@@ -74,6 +74,16 @@ extension `Territory Tests` {
                 try ISO.`3166`.Exceptional("nl")
             }
         }
+
+        @Test
+        func `an exceptional code encodes as one string and decoding checks it`() throws {
+            let data = try JSONEncoder().encode(try ISO.`3166`.Exceptional("UK"))
+            #expect(String(decoding: data, as: UTF8.self) == "\"uk\"")
+            #expect(try JSONDecoder().decode(ISO.`3166`.Exceptional.self, from: data).description == "uk")
+            #expect(throws: (any Swift.Error).self) {
+                try JSONDecoder().decode(ISO.`3166`.Exceptional.self, from: Data("\"nl\"".utf8))
+            }
+        }
     }
 
     @Suite
@@ -105,6 +115,15 @@ extension `Territory Tests` {
             #expect(try ISO.`3166`.Territory("NL").description == "nl")
             #expect(try ISO.`3166`.Territory("US-NV").description == "us-nv")
             #expect(try ISO.`3166`.Territory("EU").description == "eu")
+        }
+
+        @Test
+        func `every listed territory reads back from its code, and no code is listed twice`() throws {
+            let territories = ISO.`3166`.Territory.allCases
+            for territory in territories {
+                #expect(try ISO.`3166`.Territory(territory.value) == territory)
+            }
+            #expect(Set(territories.map(\.value)).count == territories.count)
         }
 
         @Test

@@ -9,3 +9,5 @@ extension ISO.`3166`.Exceptional {
         case invalidExceptionalCode(String)
     }
 }
+
+extension ISO.`3166`.Exceptional.Error: Swift.Hashable {}

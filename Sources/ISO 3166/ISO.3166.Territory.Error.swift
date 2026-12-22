@@ -9,3 +9,5 @@ extension ISO.`3166`.Territory {
         case exceptional(ISO.`3166`.Exceptional.Error)
     }
 }
+
+extension ISO.`3166`.Territory.Error: Swift.Hashable {}

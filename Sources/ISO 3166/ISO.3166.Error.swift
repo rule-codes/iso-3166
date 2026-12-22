@@ -15,3 +15,5 @@ extension ISO.`3166` {
         case invalidNumericCode(String)
     }
 }
+
+extension ISO.`3166`.Error: Swift.Hashable {}

@@ -9,3 +9,5 @@ extension ISO.`3166`.Subdivision {
         case invalidSubdivisionCode(String)
     }
 }
+
+extension ISO.`3166`.Subdivision.Error: Swift.Hashable {}

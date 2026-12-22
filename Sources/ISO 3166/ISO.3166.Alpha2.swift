@@ -67,7 +67,7 @@ extension ISO.`3166`.Alpha2 {
     public init(_ alpha3: ISO.`3166`.Alpha3) {
 
         guard let alpha2 = ISO.`3166`.alpha3ToAlpha2[alpha3] else {
-            preconditionFailure("Every alpha3 code has a mapping")
+            preconditionFailure()
         }
         self = alpha2
     }
@@ -75,7 +75,7 @@ extension ISO.`3166`.Alpha2 {
     public init(_ numeric: ISO.`3166`.Numeric) {
 
         guard let alpha2 = ISO.`3166`.numericToAlpha2[numeric] else {
-            preconditionFailure("Every numeric code has a mapping")
+            preconditionFailure()
         }
         self = alpha2
     }

@@ -64,7 +64,7 @@ extension ISO.`3166`.Numeric {
     public init(_ alpha2: ISO.`3166`.Alpha2) {
 
         guard let numeric = ISO.`3166`.alpha2ToNumeric[alpha2] else {
-            preconditionFailure("Every alpha2 code has a mapping")
+            preconditionFailure()
         }
         self = numeric
     }
