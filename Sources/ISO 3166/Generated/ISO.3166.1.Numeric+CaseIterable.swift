@@ -1,5 +1,5 @@
-extension ISO.`3166`.Numeric: CaseIterable {
-    public static let allCases: [ISO.`3166`.Numeric] = [
+extension ISO.`3166`.`1`.Numeric: CaseIterable {
+    public static let allCases: [ISO.`3166`.`1`.Numeric] = [
         .`004`,
         .`008`,
         .`010`,

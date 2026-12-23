@@ -1,10 +1,10 @@
-extension ISO.`3166`.Subdivision: CaseIterable {
-    public static let allCases: [ISO.`3166`.Subdivision] = codes.split(whereSeparator: { $0.isWhitespace }).map {
-        ISO.`3166`.Subdivision(unchecked: String($0))
+extension ISO.`3166`.`2`.Subdivision: CaseIterable {
+    public static let allCases: [ISO.`3166`.`2`.Subdivision] = codes.split(whereSeparator: { $0.isWhitespace }).map {
+        ISO.`3166`.`2`.Subdivision(unchecked: String($0))
     }
 }
 
-extension ISO.`3166`.Subdivision {
+extension ISO.`3166`.`2`.Subdivision {
     private static let codes = """
         ad-02 ad-03 ad-04 ad-05 ad-06 ad-07 ad-08 ae-aj ae-az ae-du ae-fu ae-rk ae-sh ae-uq af-bal
         af-bam af-bdg af-bds af-bgl af-day af-fra af-fyb af-gha af-gho af-hel af-her af-jow af-kab

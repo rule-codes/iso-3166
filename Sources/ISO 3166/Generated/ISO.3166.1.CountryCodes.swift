@@ -1,6 +1,6 @@
 import Standard_Library_Extensions
 
-extension ISO.`3166` {
+extension ISO.`3166`.`1` {
 
     internal static let alpha2ToAlpha3: [Alpha2: Alpha3] = [
         .ad: .and,

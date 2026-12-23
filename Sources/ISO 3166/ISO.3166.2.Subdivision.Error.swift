@@ -1,4 +1,4 @@
-extension ISO.`3166`.Subdivision {
+extension ISO.`3166`.`2`.Subdivision {
 
     public enum Error: Swift::Error, Sendable, Equatable {
 
@@ -10,4 +10,4 @@ extension ISO.`3166`.Subdivision {
     }
 }
 
-extension ISO.`3166`.Subdivision.Error: Swift.Hashable {}
+extension ISO.`3166`.`2`.Subdivision.Error: Swift.Hashable {}

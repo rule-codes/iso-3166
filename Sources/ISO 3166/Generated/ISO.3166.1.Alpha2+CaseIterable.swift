@@ -1,5 +1,5 @@
-extension ISO.`3166`.Alpha2: CaseIterable {
-    public static let allCases: [ISO.`3166`.Alpha2] = [
+extension ISO.`3166`.`1`.Alpha2: CaseIterable {
+    public static let allCases: [ISO.`3166`.`1`.Alpha2] = [
         .ad,
         .ae,
         .af,

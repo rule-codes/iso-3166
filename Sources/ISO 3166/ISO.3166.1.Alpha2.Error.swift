@@ -1,4 +1,4 @@
-extension ISO.`3166`.Alpha3 {
+extension ISO.`3166`.`1`.Alpha2 {
 
     public enum Error: Swift::Error, Sendable, Equatable {
 
@@ -6,8 +6,8 @@ extension ISO.`3166`.Alpha3 {
 
         case invalidCharacters(String)
 
-        case invalidAlpha3Code(String)
+        case invalidAlpha2Code(String)
     }
 }
 
-extension ISO.`3166`.Alpha3.Error: Swift.Hashable {}
+extension ISO.`3166`.`1`.Alpha2.Error: Swift.Hashable {}
